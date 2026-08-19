@@ -19,6 +19,11 @@ if [ "${BAO_SECRET_PATH}" ]; then
   export AWS_SECRET_ACCESS_KEY
 fi
 
+if [ "${AWS_ACCESS_KEY_ID}" ] || [ "${AWS_SECRET_ACCESS_KEY}"]; then
+  echo "Variables AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY are empty"
+  exit 1
+fi
+
 # Create snapshot
 bao operator raft snapshot save /bao-snapshots/bao_"$(date +%F-%H%M)".snapshot
 
