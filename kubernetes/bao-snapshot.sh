@@ -19,8 +19,13 @@ if [ "${BAO_SECRET_PATH}" ]; then
   export AWS_SECRET_ACCESS_KEY
 fi
 
-if [ -z "${AWS_ACCESS_KEY_ID}" ] || [ -z "${AWS_SECRET_ACCESS_KEY}"]; then
-  echo "Variables AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY are empty"
+if [ -z "${AWS_ACCESS_KEY_ID}" ]; then
+  echo "Variable AWS_ACCESS_KEY_ID is not set or empty"
+  exit 1
+fi
+
+if [ -z "${AWS_SECRET_ACCESS_KEY}" ]; then
+  echo "Variable AWS_SECRET_ACCESS_KEY is not set or empty"
   exit 1
 fi
 
